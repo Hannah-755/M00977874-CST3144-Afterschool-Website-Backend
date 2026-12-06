@@ -14,7 +14,7 @@ api.get('/collection/:collectionName',async(request,response,next)=>
     const search=request.query.search;
     const teacher=request.query.teacher;
 
-    if (!(search===undefined&&search!=="") || !(teacher!==undefined&&teacher!==""))
+    if (!(search===undefined&&search!=="") || !(teacher===undefined&&teacher===""))
     {   
         if ((search!==undefined) && (search!==""))
         {
@@ -86,7 +86,7 @@ api.get("/collection/:collectionName/:id",async(request,response,next)=>
 
 api.get("/enrolment/:lessonid",async (request,response,next) => 
 {
-    let results=await db.find("lessons",request.params.lessonid,true);
+    let results=await db.find("lessons",request.params.lessonid,{},true);
     if (results.status===200)
     {
         results={status:results.status,result:String("Enrolment: "+ JSON.parse(results.result).enrolment)};
