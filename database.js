@@ -52,7 +52,7 @@ class DataBase
         return {error:error,message:message}
     }
 
-    async find(collectionSearch,toFind,id=undefined)
+    async find(collectionSearch,toFind,teacherSearch,id=undefined)
     {
         let result;
         let status;
@@ -73,6 +73,26 @@ class DataBase
             else
             {
                 result=await toSearch.find(toFind).toArray();
+                if (Object.keys(teacherSearch).length!==0)
+                {
+                    let lessonFind=[]
+                    let teacherSearchResult=await this.db.collection('teachers').find(teacherSearch).toArray();
+
+                    async function findByTeacher(toSearch,teacherid)
+                    {
+                        let found=await toSearch.find({teacherid:String(teacherid)}).toArray();
+                        lessonFind.push(found);
+                    }
+                    
+                    for (let teacher in teacherSearchResult)
+                    {
+                        await findByTeacher(toSearch,String(teacherSearchResult[teacher]._id));
+                    }
+                    
+                    let finalLessons=result.concat(lessonFind.flat());
+                    let unique=new Set(finalLessons.map(JSON.stringify));
+                    result=(Array.from(unique).map(JSON.parse)).flat();
+                }
             }
             result=JSON.stringify(result);
             status=200;
