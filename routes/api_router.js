@@ -89,7 +89,7 @@ api.get("/enrolment/:lessonid",async (request,response,next) =>
     let results=await db.find("lessons",request.params.lessonid,{},true);
     if (results.status===200)
     {
-        results={status:results.status,result:String("Enrolment: "+ JSON.parse(results.result).enrolment)};
+        results={status:results.status,result:String("Enrolment: "+ results.result.enrolment)};
     }
     next(results);
 })
