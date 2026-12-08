@@ -114,7 +114,6 @@ api.delete("/collection/:collectionName/:id",async(request,response,next)=>
 
 api.use((results,request,response,next)=>
 {
-    console.log("Results:",results);
     response.status(results.status).send(results.result);
 })
 

@@ -94,7 +94,6 @@ class DataBase
                     result=(Array.from(unique).map(JSON.parse)).flat();
                 }
             }
-            result=JSON.stringify(result);
             status=200;
         }
         catch (error)
